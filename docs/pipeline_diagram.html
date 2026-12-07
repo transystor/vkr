@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Конвейер прогнозирования свойств композитов</title>
+<style>
+  :root { color-scheme: light; --bg:#f8fafc; --fg:#172033; --muted:#5b6475; --line:#64748b; --input:#bfdbfe; --process:#c7d2fe; --storage:#99f6e4; --external:#fde68a; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.4 Arial,sans-serif; }
+  main { max-width:1200px; margin:24px auto; padding:0 20px; }
+  svg { width:100%; height:auto; display:block; }
+  .title { font-size:24px; font-weight:700; fill:var(--fg); }
+  .label { font-size:15px; font-weight:700; fill:var(--fg); text-anchor:middle; }
+  .small { font-size:12px; fill:var(--muted); text-anchor:middle; }
+  .node { stroke:var(--line); stroke-width:1.2; rx:14; }
+  .input { fill:var(--input); } .process { fill:var(--process); } .storage { fill:var(--storage); } .external { fill:var(--external); }
+  .edge { stroke:var(--line); stroke-width:2; fill:none; marker-end:url(#arrow); }
+</style>
+<main>
+<svg viewBox="0 0 1180 610" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Конвейер анализа и прогнозирования свойств композитов</title>
+  <desc id="diagram-desc">От двух таблиц Excel через объединение, анализ, очистку и обучение к моделям и веб-приложению.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" /></marker></defs>
+  <text x="590" y="38" class="title" text-anchor="middle">Конвейер прогнозирования свойств композиционных материалов</text>
+
+  <!-- Connectors are intentionally drawn before nodes. -->
+  <path class="edge" d="M190 157 H240" /><path class="edge" d="M190 257 H215 Q240 257 240 232" />
+  <path class="edge" d="M430 195 H485" /><path class="edge" d="M675 195 H730" />
+  <path class="edge" d="M920 195 H975" />
+  <path class="edge" d="M1067 250 V280 H580 V315" />
+  <path class="edge" d="M1067 250 V280 H825 V315" />
+  <path class="edge" d="M920 375 H975" />
+  <path class="edge" d="M580 435 V465 H1067 V435" />
+  <path class="edge" d="M1067 435 V470 H850 V490" />
+
+  <rect class="node input" x="20" y="112" width="170" height="90" />
+  <text class="label" x="105" y="147"><tspan x="105">X_bp.xlsx</tspan><tspan class="small" x="105" dy="23">1023 строки, 10 признаков</tspan></text>
+  <rect class="node input" x="20" y="212" width="170" height="90" />
+  <text class="label" x="105" y="247"><tspan x="105">X_nup.xlsx</tspan><tspan class="small" x="105" dy="23">1040 строк, 3 признака</tspan></text>
+
+  <rect class="node process" x="240" y="145" width="190" height="100" />
+  <text class="label" x="335" y="180"><tspan x="335">INNER JOIN</tspan><tspan class="small" x="335" dy="23">объединение по индексу</tspan><tspan class="small" x="335" dy="18">1023 × 13</tspan></text>
+  <rect class="node process" x="485" y="145" width="190" height="100" />
+  <text class="label" x="580" y="176"><tspan x="580">Разведочный анализ</tspan><tspan class="small" x="580" dy="23">статистики и пропуски</tspan><tspan class="small" x="580" dy="18">гистограммы, boxplot, pairplot</tspan></text>
+  <rect class="node process" x="730" y="145" width="190" height="105" />
+  <text class="label" x="825" y="176"><tspan x="825">Предобработка</tspan><tspan class="small" x="825" dy="23">IQR: удалено 87 строк</tspan><tspan class="small" x="825" dy="18">стандартизация в Pipeline</tspan></text>
+  <rect class="node process" x="975" y="145" width="185" height="105" />
+  <text class="label" x="1067" y="176"><tspan x="1067">Разделение 70/30</tspan><tspan class="small" x="1067" dy="23">random_state = 42</tspan><tspan class="small" x="1067" dy="18">без пересечения выборок</tspan></text>
+
+  <rect class="node process" x="485" y="315" width="190" height="120" />
+  <text class="label" x="580" y="346"><tspan x="580">Классические модели</tspan><tspan class="small" x="580" dy="23">Linear, Ridge, RF, GB, SVR</tspan><tspan class="small" x="580" dy="18">две конечные характеристики</tspan><tspan class="small" x="580" dy="18">GridSearchCV, cv = 10</tspan></text>
+  <rect class="node process" x="730" y="315" width="190" height="120" />
+  <text class="label" x="825" y="346"><tspan x="825">Нейронная сеть MLP</tspan><tspan class="small" x="825" dy="23">обратная задача</tspan><tspan class="small" x="825" dy="18">матрица–наполнитель</tspan><tspan class="small" x="825" dy="18">GridSearchCV, cv = 10</tspan></text>
+  <rect class="node storage" x="975" y="315" width="185" height="120" />
+  <text class="label" x="1067" y="346"><tspan x="1067">Оценка и артефакты</tspan><tspan class="small" x="1067" dy="23">MAE, RMSE, R²</tspan><tspan class="small" x="1067" dy="18">joblib + JSON</tspan><tspan class="small" x="1067" dy="18">графики результатов</tspan></text>
+
+  <rect class="node external" x="755" y="490" width="190" height="95" />
+  <text class="label" x="850" y="524"><tspan x="850">Streamlit-приложение</tspan><tspan class="small" x="850" dy="23">три прогноза и контроль</tspan><tspan class="small" x="850" dy="18">выхода за диапазоны</tspan></text>
+</svg>
+</main>

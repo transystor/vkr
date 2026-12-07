@@ -1,0 +1,33 @@
+{
+  "Модуль упругости при растяжении, ГПа": {
+    "model": "Метод опорных векторов",
+    "parameters": {
+      "model__C": 1.0,
+      "model__epsilon": 0.2,
+      "model__gamma": 0.01
+    },
+    "cv_RMSE": 3.0846783931857944
+  },
+  "Прочность при растяжении, МПа": {
+    "model": "Метод опорных векторов",
+    "parameters": {
+      "model__C": 100.0,
+      "model__epsilon": 0.1,
+      "model__gamma": 0.01
+    },
+    "cv_RMSE": 465.4071239771056
+  },
+  "Соотношение матрица-наполнитель": {
+    "model": "Многослойная нейронная сеть",
+    "parameters": {
+      "model__activation": "tanh",
+      "model__alpha": 0.001,
+      "model__hidden_layer_sizes": [
+        128,
+        64
+      ],
+      "model__learning_rate_init": 0.001
+    },
+    "cv_RMSE": 0.9306365461617053
+  }
+}
